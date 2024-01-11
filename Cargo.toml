@@ -12,7 +12,7 @@
 [package]
 edition = "2018"
 name = "userfaultfd"
-version = "0.7.0"
+version = "0.5.1"
 authors = ["The Wasmtime Project Developers"]
 description = "Rust bindings for the Linux userfaultfd functionality"
 readme = "README.md"
@@ -20,7 +20,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/bytecodealliance/userfaultfd-rs"
 
 [dependencies.bitflags]
-version = "2.2.1"
+version = "1.0"
 
 [dependencies.cfg-if]
 version = "^1.0.0"
@@ -29,27 +29,15 @@ version = "^1.0.0"
 version = "0.2.65"
 
 [dependencies.nix]
-version = "0.27"
-features = ["ioctl"]
+version = "0.26"
 
 [dependencies.thiserror]
 version = "1.0.4"
 
 [dependencies.userfaultfd-sys]
-version = "^0.5.0"
-
-[dev-dependencies.nix]
-version = "0.27"
-features = [
-    "poll",
-    "mman",
-    "feature",
-]
+version = "^0.4.0"
 
 [features]
 default = []
-linux4_14 = [
-    "userfaultfd-sys/linux4_14",
-    "nix/process",
-]
+linux4_14 = ["userfaultfd-sys/linux4_14"]
 linux5_7 = ["userfaultfd-sys/linux5_7"]
