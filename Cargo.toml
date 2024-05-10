@@ -10,17 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-name = "userfaultfd"
-version = "0.5.0"
-authors = ["Adam C. Foltzer <acfoltzer@fastly.com>"]
 edition = "2018"
-license = "MIT OR Apache-2.0"
+name = "userfaultfd"
+version = "0.7.0"
+authors = ["The Wasmtime Project Developers"]
 description = "Rust bindings for the Linux userfaultfd functionality"
-repository = "https://github.com/fastly/userfaultfd-rs"
 readme = "README.md"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/bytecodealliance/userfaultfd-rs"
 
 [dependencies.bitflags]
-version = "1.0"
+version = "2.2.1"
 
 [dependencies.cfg-if]
 version = "^1.0.0"
@@ -29,15 +29,27 @@ version = "^1.0.0"
 version = "0.2.65"
 
 [dependencies.nix]
-version = "0.23"
+version = "0.27"
+features = ["ioctl"]
 
 [dependencies.thiserror]
 version = "1.0.4"
 
 [dependencies.userfaultfd-sys]
-version = "^0.4.0"
+version = "^0.5.0"
+
+[dev-dependencies.nix]
+version = "0.27"
+features = [
+    "poll",
+    "mman",
+    "feature",
+]
 
 [features]
 default = []
-linux4_14 = ["userfaultfd-sys/linux4_14"]
+linux4_14 = [
+    "userfaultfd-sys/linux4_14",
+    "nix/process",
+]
 linux5_7 = ["userfaultfd-sys/linux5_7"]
